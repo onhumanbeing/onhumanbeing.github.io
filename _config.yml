@@ -1,0 +1,22 @@
+# On Human Being. Built by GitHub Pages (Jekyll); every page uses the layouts here, never a theme.
+title: On Human Being
+description: Writing on business, technology, and human being.
+url: https://onhumanbeing.org
+lang: en
+author:
+  name: an ordinary human   # the byline on every post and in search metadata
+permalink: /:title/
+timezone: America/Los_Angeles
+markdown: kramdown
+kramdown:
+  smart_quotes: lsquo,rsquo,ldquo,rdquo
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-seo-tag
+feed:
+  posts_limit: 50
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+exclude: [README.md, Gemfile, Gemfile.lock, vendor, .github]

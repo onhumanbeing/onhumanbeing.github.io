@@ -1,0 +1,27 @@
+{%- comment -%} One essay. Used by the post layout and by the home page (which shows the latest post). {%- endcomment -%}
+{%- assign p = include.post -%}
+{%- assign words = include.body | number_of_words -%}
+{%- assign minutes = words | divided_by: 230 | plus: 1 -%}
+{%- assign title_words = p.title | number_of_words -%}
+<header class="hero{% if p.cover == 'full' %} full{% endif %}">
+  <div class="hero-top">{% include brand.html %}</div>
+  <div class="hero-inner">
+    <h1{% if title_words > 5 %} class="long"{% endif %}>{{ p.title }}</h1>
+    {% if p.description %}<p class="dek">{{ p.description }}</p>{% endif %}
+  </div>
+  <div class="hero-foot">
+    <span><time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%-d %B %Y" }}</time>{% if p.written %} · Written {{ p.written }}{% endif %}</span>
+    <span>{{ minutes }} min read</span>
+    <span>Written by {{ site.author.name }}</span>
+  </div>
+</header>
+<article>
+  {% for c in p.corrections %}<p class="correction"><strong>{{ c.label | default: "Correction" }} · {{ c.date | date: "%-d %B %Y" }}</strong>{{ c.text }}</p>{% endfor %}
+  <div class="chapter">
+{{ include.body }}
+  </div>
+  {% if p.previous or p.next %}<nav class="pager" aria-label="Previous and next">
+    {% if p.previous %}<a class="prev" href="{{ p.previous.url | relative_url }}"><small>Previous</small><span>{{ p.previous.title }}</span></a>{% endif %}
+    {% if p.next %}<a class="next" href="{{ p.next.url | relative_url }}"><small>Next</small><span>{{ p.next.title }}</span></a>{% endif %}
+  </nav>{% endif %}
+</article>

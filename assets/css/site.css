@@ -1,0 +1,135 @@
+/* On Human Being. One stylesheet, no framework, no JavaScript.
+   The system is the Aesthetics of Transformation v5: white, ink, graphite, one red that means one thing (corrections). */
+
+@font-face { font-family: "Source Serif 4"; src: url("../fonts/source-serif-4-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Source Serif 4"; src: url("../fonts/source-serif-4-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Source Serif 4"; src: url("../fonts/source-serif-4-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("../fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("../fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("../fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("../fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("../fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+
+:root {
+  --paper: #FFFFFF;
+  --ink: #0B0B0C;
+  --graphite: #5F6368;
+  --field: #F2F2F2;
+  --hair: #D0D0D0;
+  --signal: #D0021B;
+  --serif: "Source Serif 4", Georgia, serif;
+  --sans: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --measure: 640px;
+  --wide: 960px;
+  --side: 220px;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 18.5px/1.6 var(--serif);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+::selection { background: var(--ink); color: var(--paper); }
+
+/* The cover: corner labels on a hairline, a field of white, the headline, a three-part row, an edge-to-edge rule. */
+.hero { display: grid; grid-template-rows: auto 1fr auto; padding: 28px 16px 40px; border-bottom: 6px solid var(--ink); }
+.hero.full { min-height: 88vh; }           /* opt-in, for long works: cover: full */
+.hero-top, .hero-inner, .hero-foot { max-width: var(--wide); margin: 0 auto; width: 100%; }
+.hero-top { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--ink); padding-top: 10px; font: 500 11px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.hero-top a { text-decoration: none; }
+.brand .a { color: var(--graphite); font-weight: 400; }
+.brand .b { color: var(--ink); }
+.brand:hover .b { text-decoration: underline; text-underline-offset: 4px; }
+.hero-top a:hover { text-decoration: underline; }
+.hero-inner { align-self: end; padding: 88px 0 48px; }
+.hero.full .hero-inner { padding: 72px 0 56px; }
+.hero.full h1 { font-size: clamp(46px, 8.6vw, 108px); line-height: .96; letter-spacing: -.035em; max-width: 12ch; }
+.hero h1 { font: 500 clamp(38px, 6vw, 72px)/1 var(--sans); letter-spacing: -.03em; margin: 0; max-width: 14ch; }
+.hero h1.long { font-size: clamp(32px, 4.6vw, 56px); line-height: 1.04; max-width: 18ch; }
+.hero .dek { font: 400 clamp(19px, 2.3vw, 24px)/1.4 var(--serif); margin: 30px 0 0; max-width: 34ch; }
+.hero-foot { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; border-top: 1px solid var(--ink); padding-top: 10px; font: 400 11px/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--graphite); }
+.hero-foot a { text-decoration: none; }
+
+/* After the essay: previous and next. */
+.pager { max-width: var(--measure); margin: 48px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; border-top: 1px solid var(--ink); padding-top: 10px; }
+.pager a { text-decoration: none; display: block; }
+.pager small { display: block; font: 400 11px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--graphite); margin-bottom: 6px; }
+.pager span { font: 500 17px/1.3 var(--sans); }
+.pager a:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.pager .next { text-align: right; grid-column: 2; }
+
+/* The essay. */
+/* One left edge: the text column starts where the headline does, inside the cover's frame; the right side is the margin for notes. */
+article { max-width: calc(var(--wide) + 32px); margin: 0 auto; padding: 72px 16px 40px; }
+.chapter { max-width: var(--measure); margin: 0; }
+.chapter p { margin: 0 0 1em; hyphens: auto; }
+.chapter h2 { font: 500 clamp(30px, 4.4vw, 48px)/1.04 var(--sans); letter-spacing: -.025em; margin: 112px 0 36px; border-top: 6px solid var(--ink); padding-top: 14px; }
+.chapter h2::before { content: "§ "; font: 500 13px/1 var(--mono); vertical-align: middle; color: var(--graphite); margin-right: 6px; }
+.chapter h3 { font: 600 15px/1.3 var(--sans); margin: 56px 0 12px; }
+.chapter ul, .chapter ol { padding-left: 1.2em; margin: 0 0 1.2em; }
+.chapter ul li::marker { content: "— "; }
+.chapter blockquote { margin: 1.6em 0; padding: 0 0 0 22px; border-left: 1px solid var(--ink); }
+.chapter hr { border: 0; border-top: 1px solid var(--ink); margin: 56px 0; }
+.chapter code { font: 400 .84em var(--mono); background: var(--field); padding: .08em .3em; }
+.chapter img, .chapter svg { max-width: 100%; height: auto; display: block; }
+.chapter figure { margin: 44px 0; }
+.chapter figcaption { font: 400 12.5px/1.5 var(--mono); color: var(--graphite); margin-top: 12px; }
+.chapter figcaption b { color: var(--ink); font-weight: 500; }
+/* A line that should land: set like the paper's close. */
+.chapter .pull, .chapter .close { margin: 56px 0; padding: 28px 0; border-top: 6px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.chapter .pull p, .chapter .close p, p.pull { font: 500 clamp(24px, 3.4vw, 34px)/1.2 var(--sans); letter-spacing: -.02em; margin: 0; }
+p.pull { margin: 56px 0; padding: 28px 0; border-top: 6px solid var(--ink); border-bottom: 1px solid var(--ink); }
+
+/* Corrections: the one use of red. Appended, never silent. */
+.correction { max-width: var(--measure); margin: 0 0 40px; border-top: 1px solid var(--signal); padding-top: 10px; font: 400 14px/1.5 var(--sans); }
+.correction strong { font: 500 11px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--signal); display: block; margin-bottom: 4px; }
+
+/* Margin notes (Tufte), for wide screens; inline and tap-to-open on narrow ones.
+   <span class="sn"><input type="checkbox" id="n1" class="sn-toggle"><label for="n1" class="sn-ref">1</label><span class="sn-body" data-n="1">…</span></span> */
+.sn-toggle { display: none; }
+.sn-ref { font: 500 10.5px var(--mono); vertical-align: super; line-height: 0; cursor: pointer; padding: 0 1px; }
+.sn-body { font: 400 13px/1.5 var(--sans); color: var(--graphite); }
+@media (min-width: 1000px) {
+  .sn-body { float: right; clear: right; width: var(--side); margin-right: calc(-1 * (var(--side) + 48px)); margin-top: .35em; border-top: 1px solid var(--ink); padding-top: 6px; }
+  .sn-body::before { content: attr(data-n) "  "; font: 500 10.5px var(--mono); white-space: pre; color: var(--ink); }
+}
+@media (max-width: 999.98px) {
+  .sn-body { display: none; }
+  .sn-toggle:checked + .sn-ref + .sn-body { display: block; margin: .6em 0 1em; padding: 8px 0 0; border-top: 1px solid var(--hair); }
+}
+
+/* Endnotes: Markdown footnotes ([^1]) render here, set like the paper's notes. */
+.footnotes { max-width: var(--measure); margin: 96px 0 0; padding-top: 14px; border-top: 6px solid var(--ink); }
+.footnotes::before { content: "Notes"; display: block; font: 500 11px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 18px; }
+.footnotes ol { padding-left: 1.6em; margin: 0; font: 400 13.5px/1.55 var(--sans); }
+.footnotes li::marker { font: 400 12px var(--mono); }
+.footnotes a.reversefootnote { text-decoration: none; margin-left: 4px; }
+sup[role="doc-noteref"] a, a.footnote { font: 500 10.5px var(--mono); text-decoration: none; padding: 0 1px; }
+
+/* The end: who wrote it, and the way back. */
+.colophon { max-width: var(--measure); margin: 72px auto 0; padding-top: 10px; border-top: 1px solid var(--ink); display: flex; justify-content: space-between; gap: 16px; font: 400 11px/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--graphite); }
+.colophon a { text-decoration: none; }
+.site-foot { max-width: var(--wide); margin: 96px auto 0; padding: 10px 16px 56px; }
+.site-foot div { border-top: 1px solid var(--ink); padding-top: 10px; display: flex; justify-content: space-between; gap: 16px; font: 400 11px/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--graphite); }
+.site-foot a { text-decoration: none; }
+.site-foot a:hover, .colophon a:hover { text-decoration: underline; }
+
+@media (max-width: 720px) {
+  body { font-size: 17.5px; }
+  .hero { min-height: auto; }
+  .hero-top { margin-top: 20px; }
+  .hero-foot { grid-template-columns: 1fr; gap: 2px; }
+  .pager { grid-template-columns: 1fr; } .pager .next { grid-column: 1; text-align: left; }
+  .chapter h2 { margin-top: 84px; }
+}
+@media print {
+  .hero { min-height: auto; }
+  .sn-ref { display: none; }
+  .sn-body { display: block !important; float: none; width: auto; margin: .4em 0; }
+  body { font-size: 11pt; }
+}

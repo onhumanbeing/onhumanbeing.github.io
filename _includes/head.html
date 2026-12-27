@@ -1,0 +1,20 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="preload" href="{{ '/assets/fonts/source-serif-4-latin-400-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+{%- assign latest = site.posts.first -%}
+{%- if page.url == "/" and latest %}
+{%- comment -%} The home page shows the latest essay; search engines are pointed at the essay's own address. {%- endcomment -%}
+<title>{{ latest.title }} · {{ site.title }}</title>
+<meta name="description" content="{{ latest.description | default: site.description | escape }}">
+<link rel="canonical" href="{{ latest.url | absolute_url }}">
+<meta property="og:title" content="{{ latest.title | escape }}">
+<meta property="og:url" content="{{ latest.url | absolute_url }}">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:type" content="article">
+{%- else %}
+{% seo %}
+{%- endif %}
+{% feed_meta %}

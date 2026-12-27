@@ -1,0 +1,31 @@
+# On Human Being: found, yes. Trained on, no.
+# robots.txt is a request that well-behaved crawlers honour. It is not a lock.
+
+# Model-training crawlers and training controls (checked against each vendor's own page, 2026-12-26)
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+# Named elsewhere as training crawlers; not checked against a vendor page
+User-agent: Bytespider
+Disallow: /
+
+User-agent: meta-externalagent
+Disallow: /
+
+# Search, and fetches a person asked for, are welcome
+User-agent: *
+Allow: /
+
+Sitemap: https://onhumanbeing.org/sitemap.xml
