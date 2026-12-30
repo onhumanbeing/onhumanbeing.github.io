@@ -103,6 +103,40 @@ p.pull { margin: 56px 0; padding: 28px 0; border-top: 6px solid var(--ink); bord
   .sn-toggle:checked + .sn-ref + .sn-body { display: block; margin: .6em 0 1em; padding: 8px 0 0; border-top: 1px solid var(--hair); }
 }
 
+/* Glosses: unnumbered definitions in the margin; on narrow screens the term opens them in place. */
+.gl-term { border-bottom: 1px dotted var(--graphite); }
+.gl-body { font: 400 13px/1.5 var(--sans); color: var(--graphite); }
+.gl-body b { display: block; font: 500 10.5px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); margin-bottom: 4px; }
+@media (min-width: 1000px) {
+  .gl-body { float: right; clear: right; width: var(--side); margin-right: calc(-1 * (var(--side) + 48px)); margin-top: .35em; margin-bottom: 1em; border-top: 1px solid var(--ink); padding-top: 6px; }
+}
+@media (max-width: 999.98px) {
+  .gl-term { cursor: pointer; }
+  .gl-body { display: none; }
+  .sn-toggle:checked + .gl-term + .gl-body { display: block; margin: .6em 0 1em; padding: 10px 12px; background: var(--field); }
+}
+/* Epigraph: verse in the text column, commentary in the margin. */
+.chapter .epigraph { margin: 0 0 56px; }
+.epigraph .verse p { font: italic 400 20px/1.5 var(--serif); margin: 0 0 .4em; }
+.epigraph .verse p.src { font: 400 11px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--graphite); margin: 0 0 1.6em; }
+@media (min-width: 1000px) {
+  .chapter .epigraph { display: grid; grid-template-columns: var(--measure) var(--side); gap: 48px; width: calc(var(--measure) + var(--side) + 48px); }
+}
+/* A margin block with no term in the text (the Prospero verse). */
+.rail { font: 400 13px/1.5 var(--sans); color: var(--graphite); }
+.rail b { display: block; font: 500 10.5px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); margin-bottom: 4px; }
+.rail-verse { display: block; font: italic 400 14px/1.45 var(--serif); color: var(--ink); margin: 10px 0 4px; hyphens: none; }
+.rail-verse .vl { display: block; padding-left: 1em; text-indent: -1em; }
+.rail-src { display: block; font: 400 10.5px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+@media (min-width: 1000px) { .rail { float: right; clear: right; width: var(--side); margin-right: calc(-1 * (var(--side) + 48px)); margin-top: .35em; border-top: 1px solid var(--ink); padding-top: 6px; } }
+@media (max-width: 999.98px) { .rail { display: block; margin: 0 0 1em; padding: 10px 12px; background: var(--field); } }
+.chapter .play { margin: 0 0 1.4em 1.5em; }
+.chapter .play p { margin: 0 0 .5em; padding-left: 6.5em; text-indent: -6.5em; }
+.chapter .play i { display: inline-block; width: 6.5em; text-indent: 0; font-style: italic; color: var(--graphite, #5F6368); }
+.sn-body a, .gl-body a { color: inherit; }
+.chapter figure svg { width: 100%; height: auto; display: block; }
+@media (max-width: 720px) { .chapter .play { margin-left: 0; } .chapter .play p { padding-left: 0; text-indent: 0; } .chapter .play i { display: block; width: auto; } }
+
 /* Endnotes: Markdown footnotes ([^1]) render here, set like the paper's notes. */
 .footnotes { max-width: var(--measure); margin: 96px 0 0; padding-top: 14px; border-top: 6px solid var(--ink); }
 .footnotes::before { content: "Notes"; display: block; font: 500 11px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 18px; }
